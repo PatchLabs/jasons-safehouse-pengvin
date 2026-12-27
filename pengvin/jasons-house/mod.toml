@@ -3,5 +3,6 @@ version = "1.3.0"
 author = "extralifemike (original mod); PatchLabs (Linux/PengVIn port)"
 description = "Keeps Jason's Key Lento house as it was before the Chapter 1 fire, inside and out. Script side via VISE; pair with JasonsHouse-Tools/Own-JasonsHouse.py to give the house back to a story save."
 library = "libjasons_house.so"
+abi = "1.6"
 requires = ["vise"]
-enabled = true
+enabled = false

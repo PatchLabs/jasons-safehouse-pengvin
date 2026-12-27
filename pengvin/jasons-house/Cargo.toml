@@ -9,15 +9,8 @@ publish = false
 [lib]
 crate-type = ["cdylib"]
 
-# Built as part of (or next to) a PengVIn mod-browser source tree that has sdk/pengvin-mod and
-# vise-bridge beside it, like every other VISE script mod. See README.md for the standalone build.
+# The two dependencies are vendored at the repo root (sdk/pengvin-mod, vise-bridge) —
+# the same crates and layout the PengVIn mod-browser source tree carries.
 [dependencies]
-pengvin-mod = { path = "../sdk/pengvin-mod" }
-vise-bridge = { path = "../vise-bridge" }
-
-[profile.quick]
-inherits = "release"
-lto = "off"
-incremental = true
-
-[workspace]
+pengvin-mod = { workspace = true }
+vise-bridge = { workspace = true }

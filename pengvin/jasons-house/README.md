@@ -17,26 +17,27 @@ cp -r scripts ~/.local/share/PengVIn/mods/jasons-house/
 ```
 
 Make sure `vise` is installed and enabled (`~/.local/share/PengVIn/mods/.pengvin/state.toml`
-contains `vise = true`), and that `jasons-house = true` is set there (or rely on this package's
-`mod.toml` `enabled = true`). Start the game: VISE logs `staged Luau scripts from
-.../jasons-house/scripts`, and the script's own `Jason house: v1.2 loaded ...` line follows.
+contains `vise = true`), and that `jasons-house = true` is set there. The package ships its
+`mod.toml` with `enabled = false` — the mod browser (or you, in `state.toml`) enables a mod
+after install. Start the game: VISE logs `staged Luau scripts from .../jasons-house/scripts`,
+and the script's own `Jason house: v1.2 loaded ...` line follows.
 
 The script needs `game_ui.luau` in VISE's `scripts/lib` folder for the map icon / bed / wardrobe
 features (VISE ships it); without it the house restore still works and the script says so.
 
 ## Build from source
 
-The package follows the mod-browser layout: it expects `sdk/pengvin-mod` and `vise-bridge` to be
-next to it (as in a PengVIn `mod-browser/source` checkout) and builds with the pinned toolchain
-(1.100.x, see that tree's `rust-toolchain.toml`):
+The repo vendors the two dependencies the package needs — `sdk/pengvin-mod` and `vise-bridge`,
+the same crates the PengVIn `mod-browser/source` tree carries — at its root, so a clean clone
+builds with the pinned toolchain (1.100.1, see `rust-toolchain.toml`):
 
 ```sh
-cargo build --profile quick   # produces target/quick/libjasons_house.so
+cargo build --profile quick --manifest-path pengvin/jasons-house/Cargo.toml
+# produces target/quick/libjasons_house.so (the workspace shares one target/ at the repo root)
 ```
 
-Standalone (outside a source tree), point the two path dependencies at your copies of
-`pengvin-mod` and `vise-bridge` instead, then copy `mod.toml`, the `.so` and `scripts/` into
-`~/.local/share/PengVIn/mods/jasons-house/` as above.
+Then copy `mod.toml`, the `.so` and `scripts/` into `~/.local/share/PengVIn/mods/jasons-house/`
+as above.
 
 ## The save tool
 
